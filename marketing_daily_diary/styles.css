@@ -1705,6 +1705,9 @@ body {
   display: block;
   padding: 0 0 6px;
 }
+.scratch-note-browser .note-folder-items[hidden] {
+  display: none;
+}
 .note-index-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
