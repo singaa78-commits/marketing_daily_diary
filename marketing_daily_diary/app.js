@@ -72,6 +72,7 @@ let activeProgressMonth = null;
 let editingQuickNoteId = null;
 const UNCATEGORIZED = "미분류";
 const openNoteCategories = new Set();
+let selectedQuickNoteId = null;
 let lastLocalMutationAt = 0;
 
 const taskList = document.querySelector("#taskList");
@@ -101,6 +102,7 @@ const scratchNoteSubmitButton = document.querySelector("#scratchNoteSubmitButton
 const clearScratchNoteButton = document.querySelector("#clearScratchNoteButton");
 const cancelScratchNoteEditButton = document.querySelector("#cancelScratchNoteEditButton");
 const scratchNoteList = document.querySelector("#scratchNoteList");
+const scratchNoteDetail = document.querySelector("#scratchNoteDetail");
 const workLogForm = document.querySelector("#workLogForm");
 const workLogDate = document.querySelector("#workLogDate");
 const workLogText = document.querySelector("#workLogText");
@@ -515,11 +517,11 @@ function renderQuickNotes() {
         </button>
         <ul class="note-folder-items" ${isOpen ? "" : "hidden"}>
           ${notes.map((note) => `
-            <li class="scratch-note-item">
-              <div class="scratch-note-content">${linkifyText(note.text)}</div>
-              <small>${note.createdAt}</small>
-              <button class="scratch-note-edit" type="button" data-note-edit="${note.id}">수정</button>
-              <button class="scratch-note-delete" type="button" data-note-delete="${note.id}">삭제</button>
+            <li>
+              <button class="note-index-item${note.id === selectedQuickNoteId ? " is-selected" : ""}" type="button" data-note-select="${note.id}" aria-current="${note.id === selectedQuickNoteId}">
+                <span class="note-index-title">${escapeHtml(noteTitle(note))}</span>
+                <small>${note.createdAt}</small>
+              </button>
             </li>
           `).join("")}
         </ul>
@@ -527,6 +529,31 @@ function renderQuickNotes() {
     `;
   }).join("");
   if (!quickNotes.length) scratchNoteList.innerHTML = `<li class="empty">아직 저장된 메모가 없습니다.</li>`;
+  renderQuickNoteDetail();
+}
+
+function noteTitle(note) {
+  return note.text.split("\n").map((line) => line.trim()).find(Boolean) || "(빈 메모)";
+}
+
+function renderQuickNoteDetail() {
+  if (!scratchNoteDetail) return;
+  const note = quickNotes.find((item) => item.id === selectedQuickNoteId);
+  if (!note) {
+    scratchNoteDetail.innerHTML = `<p class="empty">왼쪽 목록에서 메모를 선택하세요.</p>`;
+    return;
+  }
+  scratchNoteDetail.innerHTML = `
+    <div class="scratch-note-detail-head">
+      <span class="scratch-note-detail-category">${escapeHtml(noteCategory(note))}</span>
+      <small>${note.createdAt}${note.updatedAt ? ` · 수정 ${note.updatedAt}` : ""}</small>
+    </div>
+    <div class="scratch-note-content">${linkifyText(note.text)}</div>
+    <div class="scratch-note-detail-actions">
+      <button class="scratch-note-delete" type="button" data-note-delete="${note.id}">삭제</button>
+      <button class="scratch-note-edit" type="button" data-note-edit="${note.id}">수정</button>
+    </div>
+  `;
 }
 
 function hasWorkLog(dateKey) {
@@ -797,8 +824,11 @@ scratchNoteForm?.addEventListener("submit", (event) => {
   const category = scratchNoteCategory?.value.trim() || "";
   if (editingQuickNoteId) {
     quickNotes = quickNotes.map((note) => note.id === editingQuickNoteId ? { ...note, text, category, updatedAt: formatDateKey(baseToday) } : note);
+    selectedQuickNoteId = editingQuickNoteId;
   } else {
-    quickNotes.unshift({ id: crypto.randomUUID(), text, category, createdAt: formatDateKey(baseToday) });
+    const id = crypto.randomUUID();
+    quickNotes.unshift({ id, text, category, createdAt: formatDateKey(baseToday) });
+    selectedQuickNoteId = id;
   }
   openNoteCategories.add(category || UNCATEGORIZED);
   saveQuickNotes();
@@ -821,6 +851,14 @@ scratchNoteList?.addEventListener("click", (event) => {
     renderQuickNotes();
     return;
   }
+  const selectId = event.target.closest("[data-note-select]")?.dataset.noteSelect;
+  if (!selectId) return;
+  selectedQuickNoteId = selectId;
+  renderQuickNotes();
+});
+
+scratchNoteDetail?.addEventListener("click", (event) => {
+  if (event.target.closest("a")) return;
   const editId = event.target.closest("[data-note-edit]")?.dataset.noteEdit;
   const deleteId = event.target.closest("[data-note-delete]")?.dataset.noteDelete;
   if (editId) {
@@ -829,6 +867,7 @@ scratchNoteList?.addEventListener("click", (event) => {
   }
   if (!deleteId) return;
   quickNotes = quickNotes.filter((note) => note.id !== deleteId);
+  if (selectedQuickNoteId === deleteId) selectedQuickNoteId = null;
   if (editingQuickNoteId === deleteId) resetQuickNoteForm();
   saveQuickNotes();
   renderQuickNotes();

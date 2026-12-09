@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261030-15" />
+    <link rel="stylesheet" href="styles.css?v=20261209-1" />
   </head>
   <body>
     <main class="dashboard">
@@ -184,9 +184,12 @@
             <button id="cancelScratchNoteEditButton" class="ghost-button is-hidden" type="button">수정 취소</button>
           </div>
         </form>
-        <ul id="scratchNoteList" class="scratch-note-list" aria-live="polite"></ul>
+        <div class="scratch-note-browser">
+          <ul id="scratchNoteList" class="scratch-note-list" aria-label="메모 목록"></ul>
+          <article id="scratchNoteDetail" class="scratch-note-detail" aria-live="polite"></article>
+        </div>
       </section>
     </main>
-    <script type="module" src="app.js?v=20261030-5"></script>
+    <script type="module" src="app.js?v=20261209-1"></script>
   </body>
 </html>

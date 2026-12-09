@@ -1688,6 +1688,109 @@ body {
   }
 }
 
+/* scratch-note-index-detail */
+.scratch-note-browser {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+}
+.scratch-note-browser .scratch-note-list {
+  margin: 0;
+  max-height: 560px;
+  overflow-y: auto;
+}
+.scratch-note-browser .note-folder-items {
+  display: block;
+  padding: 0 0 6px;
+}
+.note-index-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 34px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #202124;
+  padding: 0 12px 0 21px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.note-index-item:hover,
+.note-index-item:focus-visible {
+  background: #f3f4f6;
+  outline: none;
+}
+.note-index-item.is-selected {
+  border-left-color: var(--brand-primary);
+  background: #fff8c7;
+  font-weight: 800;
+}
+.note-index-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-index-item small {
+  color: #6b7280;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.scratch-note-detail {
+  min-height: 240px;
+  border: 1px solid #202124;
+  background: #fffdf0;
+  padding: 18px 20px;
+}
+.scratch-note-detail > .empty {
+  margin: 0;
+}
+.scratch-note-detail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e1e1e1;
+}
+.scratch-note-detail-category {
+  font-weight: 900;
+}
+.scratch-note-detail-head small {
+  color: #6b7280;
+  font-weight: 800;
+}
+.scratch-note-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+.scratch-note-detail .scratch-note-edit,
+.scratch-note-detail .scratch-note-delete {
+  position: static;
+  min-height: 30px;
+  padding: 0 12px;
+}
+.scratch-note-detail .scratch-note-delete {
+  background: #fff;
+  color: #202124;
+}
+@media (max-width: 760px) {
+  .scratch-note-browser {
+    grid-template-columns: 1fr;
+  }
+  .scratch-note-browser .scratch-note-list {
+    max-height: 320px;
+  }
+}
+
 /* calendar-table-grid */
 .calendar-grid,
 .month-weekdays {
