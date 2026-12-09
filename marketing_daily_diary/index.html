@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261209-3" />
+    <link rel="stylesheet" href="styles.css?v=20261209-4" />
   </head>
   <body>
-    <main class="dashboard">
+    <main class="dashboard" data-view="planner">
       <header class="topbar">
         <section class="identity" aria-label="대시보드 소개">
           <p class="eyebrow">Team Lead Calendar Board</p>
@@ -27,6 +27,11 @@
           <strong id="todayCount">0건</strong>
         </section>
       </header>
+
+      <nav class="view-tabs" role="tablist" aria-label="화면 전환">
+        <button class="view-tab is-active" type="button" role="tab" data-view-tab="planner" aria-selected="true">플래너</button>
+        <button class="view-tab" type="button" role="tab" data-view-tab="memo" aria-selected="false">메모장</button>
+      </nav>
 
       <section class="workspace">
         <section class="task-area" aria-label="업무 체크리스트">
@@ -192,6 +197,6 @@
         </div>
       </section>
     </main>
-    <script type="module" src="app.js?v=20261209-1"></script>
+    <script type="module" src="app.js?v=20261209-2"></script>
   </body>
 </html>

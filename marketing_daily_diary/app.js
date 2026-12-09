@@ -1117,5 +1117,34 @@ document.querySelector("#calendarGrid").addEventListener("keydown", (event) => {
 
 resetButton.addEventListener("click", () => { tasks = []; calendarEvents = []; meetingChecklists = {}; memoChecks = []; quickNotes = []; workLogs = []; meetingNotes = []; resetEventForm(); saveTasks(); saveCalendarEvents(); saveMeetingChecklists(); saveMemoChecks(); saveQuickNotes(); saveWorkLogs(); saveMeetingNotes(); render(); });
 
+const VIEW_STORAGE_KEY = "dashboard-view";
+const dashboardMain = document.querySelector(".dashboard");
+
+function setDashboardView(view, { remember = true } = {}) {
+  const next = view === "memo" ? "memo" : "planner";
+  if (dashboardMain) dashboardMain.dataset.view = next;
+  document.querySelectorAll("[data-view-tab]").forEach((tab) => {
+    const active = tab.dataset.viewTab === next;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+  if (!remember) return;
+  try { localStorage.setItem(VIEW_STORAGE_KEY, next); } catch {}
+  history.replaceState(null, "", next === "memo" ? "#memo" : location.pathname + location.search);
+}
+
+document.querySelectorAll("[data-view-tab]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    setDashboardView(tab.dataset.viewTab);
+    window.scrollTo({ top: 0 });
+  });
+});
+
+let initialView = location.hash === "#memo" ? "memo" : "planner";
+if (!location.hash) {
+  try { initialView = localStorage.getItem(VIEW_STORAGE_KEY) || initialView; } catch {}
+}
+setDashboardView(initialView, { remember: false });
+
 render();
 startFirebaseSync();
