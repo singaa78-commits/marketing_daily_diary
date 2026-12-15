@@ -741,7 +741,7 @@ function renderMonthCalendar() {
   grid.innerHTML = days.map((dateItem) => {
     const muted = dateItem.getMonth() !== month;
     const dateKey = formatDateKey(dateItem);
-    return `<article class="day-card ${isSameDate(dateItem, baseToday) ? "is-today" : ""} ${muted ? "is-muted" : ""}" data-date="${dateKey}">${hasWorkLog(dateKey) ? `<span class="worklog-dot" title="업무일지 있음"></span>` : ""}<div class="day-name"><span>${dateItem.getDate()}</span></div>${renderEvents(eventsForDate(dateKey), 4)}</article>`;
+    return `<article class="day-card ${isSameDate(dateItem, baseToday) ? "is-today" : ""} ${muted ? "is-muted" : ""}" data-date="${dateKey}">${hasWorkLog(dateKey) ? `<span class="worklog-dot" title="업무일지 있음"></span>` : ""}<div class="day-name"><span>${dateItem.getDate()}</span></div>${renderEvents(eventsForDate(dateKey), Infinity)}</article>`;
   }).join("");
 }
 
