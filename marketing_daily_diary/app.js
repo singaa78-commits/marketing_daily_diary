@@ -1118,10 +1118,11 @@ document.querySelector("#calendarGrid").addEventListener("keydown", (event) => {
 resetButton.addEventListener("click", () => { tasks = []; calendarEvents = []; meetingChecklists = {}; memoChecks = []; quickNotes = []; workLogs = []; meetingNotes = []; resetEventForm(); saveTasks(); saveCalendarEvents(); saveMeetingChecklists(); saveMemoChecks(); saveQuickNotes(); saveWorkLogs(); saveMeetingNotes(); render(); });
 
 const VIEW_STORAGE_KEY = "dashboard-view";
+const DASHBOARD_VIEWS = ["planner", "memo", "meeting"];
 const dashboardMain = document.querySelector(".dashboard");
 
 function setDashboardView(view, { remember = true } = {}) {
-  const next = view === "memo" ? "memo" : "planner";
+  const next = DASHBOARD_VIEWS.includes(view) ? view : "planner";
   if (dashboardMain) dashboardMain.dataset.view = next;
   document.querySelectorAll("[data-view-tab]").forEach((tab) => {
     const active = tab.dataset.viewTab === next;
@@ -1130,7 +1131,7 @@ function setDashboardView(view, { remember = true } = {}) {
   });
   if (!remember) return;
   try { localStorage.setItem(VIEW_STORAGE_KEY, next); } catch {}
-  history.replaceState(null, "", next === "memo" ? "#memo" : location.pathname + location.search);
+  history.replaceState(null, "", next === "planner" ? location.pathname + location.search : `#${next}`);
 }
 
 document.querySelectorAll("[data-view-tab]").forEach((tab) => {
@@ -1140,7 +1141,7 @@ document.querySelectorAll("[data-view-tab]").forEach((tab) => {
   });
 });
 
-let initialView = location.hash === "#memo" ? "memo" : "planner";
+let initialView = location.hash.slice(1) || "planner";
 if (!location.hash) {
   try { initialView = localStorage.getItem(VIEW_STORAGE_KEY) || initialView; } catch {}
 }

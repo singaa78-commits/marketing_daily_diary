@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261209-4" />
+    <link rel="stylesheet" href="styles.css?v=20261223-1" />
   </head>
   <body>
     <main class="dashboard" data-view="planner">
@@ -31,6 +31,7 @@
       <nav class="view-tabs" role="tablist" aria-label="화면 전환">
         <button class="view-tab is-active" type="button" role="tab" data-view-tab="planner" aria-selected="true">플래너</button>
         <button class="view-tab" type="button" role="tab" data-view-tab="memo" aria-selected="false">메모장</button>
+        <button class="view-tab" type="button" role="tab" data-view-tab="meeting" aria-selected="false">미팅노트</button>
       </nav>
 
       <section class="workspace">
@@ -135,7 +136,6 @@
         </form>        <div id="monthWeekdays" class="month-weekdays" aria-hidden="true"></div>
         <div id="calendarGrid" class="calendar-grid"></div>
       </section>
-      <div class="journal-row">
       <section class="worklog-area" aria-label="업무일지">
         <div class="section-head">
           <div>
@@ -173,7 +173,6 @@
         </form>
         <ul id="meetingNoteList" class="meeting-note-list" aria-live="polite" hidden></ul>
       </section>
-      </div>
       <section class="scratch-note-area" aria-label="자유 메모장">
         <div class="section-head">
           <div>
@@ -197,6 +196,6 @@
         </div>
       </section>
     </main>
-    <script type="module" src="app.js?v=20261215-1"></script>
+    <script type="module" src="app.js?v=20261223-1"></script>
   </body>
 </html>
